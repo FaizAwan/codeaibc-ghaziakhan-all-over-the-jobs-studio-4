@@ -19,10 +19,10 @@ function expireDemo(){del("aotj_unlocked");del("aotj_access_type");set("aotj_dem
 function startDemo(fromPreview){
  var u=session(),msg=$("demoOfferMsg");
  if(!u){if(msg)msg.textContent="First create your account: open any folder below, select a category, and create your account — then start the free demo.";var c=$("categories");if(c)c.scrollIntoView({behavior:"smooth"});return false}
- if(paidUntil()>Date.now()){if(msg)msg.textContent="Your monthly subscription is already active.";update(true);return false}
+ if(paidUntil()>Date.now()){if(msg)msg.textContent="Your one-time permanent access is already active.";update(true);return false}
  var d=demoUntil();
  if(d>Date.now()){update(true);return true}
- if(demoUsed()){if(msg)msg.textContent="Your 3-day free demo has finished. Please pay Rs 10,000/month using the Easypaisa QR code above, then enter your unlock code.";update(true);return false}
+ if(demoUsed()){if(msg)msg.textContent="Your 3-day free demo has finished. Please pay Rs 10,000 one-time permanent using the Easypaisa QR code above, then enter your unlock code.";update(true);return false}
  var now=Date.now(),until=now+3*DAY;
  var list=users(),r=list.find(function(x){return x.email===u.email});
  if(r){r.demoUsed=true;r.demoStart=now;r.demoUntil=until;saveUsers(list)}
@@ -43,11 +43,11 @@ function update(force){
  var sig=[u?u.email:"",demoActive?Math.ceil((d-now)/3600000):0,paidActive?Math.ceil((p-now)/DAY):0,demoUsed()?"used":"",get("aotj_demo_expired")||"",get("aotj_expired")||""].join("|");
  if(!force&&sig===lastSig)return;lastSig=sig;
  var el=banner(),btn=$("startDemoBtn"),msg=$("demoOfferMsg");
- if(paidActive){el.innerHTML="✅ Subscription active — "+leftText(p)+". Expires "+fmt(p)+". Renew before expiry to continue.";if(btn)btn.style.display="none";if(msg)msg.textContent="Monthly subscription active."}
- else if(demoActive){el.innerHTML="🎁 FREE DEMO active — "+leftText(d)+". All 85 categories are unlocked until "+fmt(d)+". After that they lock again — then pay Rs 10,000/month by scanning the Easypaisa QR code.";if(btn)btn.style.display="none";if(msg)msg.textContent="Free demo active — "+leftText(d)+"."}
- else if(demoUsed()||get("aotj_demo_expired")==="1"){el.innerHTML="⏰ Your 3-day free demo has finished and categories are locked again. Pay <b>Rs 10,000/month</b> by scanning the Easypaisa QR code in the purchase section above, email ghaziakhan0525@gmail.com, then enter your unlock code for 30 days.";if(btn){btn.style.display="";btn.disabled=true;btn.textContent="Free Demo Finished — Pay Rs 10,000/Month"}if(msg)msg.textContent="Demo finished. Scan the Easypaisa QR code above to pay Rs 10,000/month."}
+ if(paidActive){el.innerHTML="✅ Subscription active — "+leftText(p)+". Expires "+fmt(p)+". Renew before expiry to continue.";if(btn)btn.style.display="none";if(msg)msg.textContent="one-time permanent access active."}
+ else if(demoActive){el.innerHTML="🎁 FREE DEMO active — "+leftText(d)+". All 85 categories are unlocked until "+fmt(d)+". After that they lock again — then pay Rs 10,000 one-time permanent by scanning the Easypaisa QR code.";if(btn)btn.style.display="none";if(msg)msg.textContent="Free demo active — "+leftText(d)+"."}
+ else if(demoUsed()||get("aotj_demo_expired")==="1"){el.innerHTML="⏰ Your 3-day free demo has finished and categories are locked again. Pay <b>Rs 10,000 one-time permanent</b> by scanning the Easypaisa QR code in the purchase section above, email ghaziakhan0525@gmail.com, then enter your unlock code for 30 days.";if(btn){btn.style.display="";btn.disabled=true;btn.textContent="Free Demo Finished — Pay Rs 10,000/Month"}if(msg)msg.textContent="Demo finished. Scan the Easypaisa QR code above to pay Rs 10,000 one-time permanent."}
  else if(get("aotj_expired")==="1"&&until&&until<=now){el.innerHTML="⏰ Subscription expired. Please renew payment using the Easypaisa QR code above, then enter your new unlock code for another 30 days.";if(btn)btn.style.display="none"}
- else{el.innerHTML=u?("🎁 <b>3-Day FREE Demo ready</b> for "+String(u.name||"you").replace(/[<>&\"]/g,"")+" — tap Start 3-Day Free Demo above to unlock all 85 categories for 3 days."):("🎁 <b>3-Day FREE Demo:</b> create your account first (open a folder and select any category), then start the demo to unlock all 85 categories for 3 days. After the demo, Rs 10,000/month by Easypaisa QR.");
+ else{el.innerHTML=u?("🎁 <b>3-Day FREE Demo ready</b> for "+String(u.name||"you").replace(/[<>&\"]/g,"")+" — tap Start 3-Day Free Demo above to unlock all 85 categories for 3 days."):("🎁 <b>3-Day FREE Demo:</b> create your account first (open a folder and select any category), then start the demo to unlock all 85 categories for 3 days. After the demo, Rs 10,000 one-time permanent by Easypaisa QR.");
   if(btn){btn.style.display="";btn.disabled=false;btn.textContent="🎁 Start 3-Day Free Demo"}if(msg&&!u)msg.textContent="Create your account first, then start the free demo.";else if(msg)msg.textContent=""}
  // locked-preview demo button
  var pv=$("previewUnlock");

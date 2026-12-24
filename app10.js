@@ -8,7 +8,7 @@ function paidActive(){var until=Number(get("aotj_unlock_until")||0);return until
 function demoFinished(){var d=demoUntil();return (get("aotj_demo_used")==="1"||get("aotj_demo_expired")==="1")&&d&&d<=Date.now()}
 function blocked(){return demoFinished()&&!paidActive()}
 function esc(v){return String(v||"").replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;",">":"&gt;",'"':"&quot;"}[c]})}
-function logoutBar(){var bar=$("aotjAccountBar");if(bar)bar.innerHTML='<span class="account-user">👤 You have been logged out. Your 3-day free demo has finished — pay Rs 10,000/month to log in again.</span>'}
+function logoutBar(){var bar=$("aotjAccountBar");if(bar)bar.innerHTML='<span class="account-user">👤 You have been logged out. Your 3-day free demo has finished — pay Rs 10,000 one-time permanent to log in again.</span>'}
 function autoLogout(){if(session()){del("aotj_session_v1");logoutBar();var m=$("modal");if(m)m.classList.remove("open");var a=$("aotjAccountPage");if(a)a.classList.remove("open");document.body.style.overflow="";return true}return false}
 function payGate(){
  var g=$("aotjPayGate");
@@ -20,7 +20,7 @@ function payGate(){
   +'<button type="button" class="btn dark" id="payGateClose" style="float:right">Close ✕</button>'
   +'<h2 style="margin:8px 0">⏰ Free Demo Finished</h2>'
   +'<p>You have been <b>logged out</b>. Without payment you cannot log in again.</p>'
-  +'<p>Pay <b>Rs 10,000/month</b> by scanning this Easypaisa QR code, then email <b>ghaziakhan0525@gmail.com</b> to receive your unlock code. Enter the code below to unlock for 30 days and log in again.</p>'
+  +'<p>Pay <b>Rs 10,000 one-time permanent</b> by scanning this Easypaisa QR code, then email <b>ghaziakhan0525@gmail.com</b> to receive your unlock code. Enter the code below to unlock for 30 days and log in again.</p>'
   +(qrSrc?'<img src="'+qrSrc+'" alt="Easypaisa payment QR code for ZOREN NAZ" style="width:260px;max-width:85vw;height:auto;display:block;margin:14px auto;border-radius:12px;background:#fff">':'')
   +'<h3 style="margin:8px 0">Scan to pay — Easypaisa · ZOREN NAZ</h3>'
   +'<p><input id="payGateCode" placeholder="Enter unlock code after payment" autocomplete="off" style="width:100%;max-width:360px"></p>'
